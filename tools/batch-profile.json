@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "CH-EINKAUFSZOLL-AMOUNT: Strict CHF Rappen parser (2 decimals, ungrouped, unsigned, 0..500,000.00 CHF)",
+      "regional": true
+    },
+    "combinableStdField": {
+      "kind": "field",
+      "basis": "Combinable 8.1% goods (0.00..500,000.00 CHF, net of foreign VAT)",
+      "regional": true
+    },
+    "singleOver150StdField": {
+      "kind": "field",
+      "basis": "Indivisible single item > CHF 150.00 (must be 0.00 or strictly > 150.00)",
+      "regional": true
+    },
+    "meatField": {
+      "kind": "field",
+      "basis": "Meat & preparations gross weight (kg, ceiled to next 0.1 kg per QuickZoll 2026-06-02 Terms)",
+      "regional": true
+    },
+    "butterField": {
+      "kind": "field",
+      "basis": "Butter & cream >=15% fat (kg/L, ceiled to next 0.1 kg/L)",
+      "regional": true
+    },
+    "spiritsField": {
+      "kind": "field",
+      "basis": "Spirits >18% ABV (L, age 17+ only, ceiled to next 0.1 L)",
+      "regional": true
+    },
+    "adultsField": {
+      "kind": "field",
+      "basis": "Adults aged 17+ cannot exceed totalTravelers",
+      "regional": true
+    },
+    "wertfreigrenze150Boundary": {
+      "kind": "boundary",
+      "basis": "CHF 150.00 Wertfreigrenze cliff with CHF 80.00 groceries + 1.5 kg meat (CHF 8.50 duty): at 70.00 total=150.00 -> 0 VAT; at 70.05 total=150.05 -> 70.05*8.1% (5.67) + (80+8.50)*2.6% (2.30) = 7.97",
+      "regional": true
+    },
+    "meat1kgCeilBoundary": {
+      "kind": "boundary",
+      "basis": "Meat 1 kg free allowance + QuickZoll 0.1 kg ceiling rounding (1.001 kg -> 1.1 kg -> CHF 1.70)",
+      "regional": true
+    },
+    "meat10kgTierBoundary": {
+      "kind": "boundary",
+      "basis": "Meat excess 10 kg/person tier boundary (CHF 17/kg up to 10 kg excess, CHF 23/kg above 10 kg excess)",
+      "regional": true
+    }
+  }
+}

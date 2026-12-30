@@ -1,0 +1,1457 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "ch-einkaufszoll",
+  "cases": [
+    {
+      "id": "o01-solo-exact-150-exempt",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S1",
+        "S3",
+        "S5"
+      ],
+      "derivation": [
+        "1 traveler, CHF 100.00 std + CHF 50.00 red = CHF 150.00 <= CHF 150.00 Wertfreigrenze; 1.0 kg meat & 5.0 L wine within Freimengen => 0 duty, 0 VAT."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "100.00",
+        "combinableRedChf": "50.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "1.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "5.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "totalCustomsDutyRappen": "0",
+        "vatTriggered": false,
+        "deMinimisWaived": false,
+        "vatDueRappen": "0",
+        "totalDueRappen": "0"
+      }
+    },
+    {
+      "id": "o02-solo-150-05-cliff-std",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S1",
+        "S5",
+        "S6"
+      ],
+      "derivation": [
+        "1 traveler, CHF 150.05 > CHF 150.00 cliff => entire 150.05 taxed at 8.1%: roundHalfUp(15005 * 81 / 1000) = 1215 Rappen (CHF 12.15)."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "150.05",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "vatTriggered": true,
+        "taxableGoodsStdRappen": "15005",
+        "vatStdRappen": "1215",
+        "vatDueRappen": "1215",
+        "totalDueRappen": "1215"
+      }
+    },
+    {
+      "id": "o03-solo-150-01-cliff-std",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S1",
+        "S5",
+        "S6"
+      ],
+      "derivation": [
+        "1 traveler, CHF 150.01 > CHF 150.00 cliff => roundHalfUp(15001 * 81 / 1000) = roundHalfUp(1215.081) = 1215 Rappen."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "150.01",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "vatTriggered": true,
+        "vatDueRappen": "1215",
+        "totalDueRappen": "1215"
+      }
+    },
+    {
+      "id": "o04-solo-groceries-180-deminimis-waived",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S1",
+        "S5",
+        "S6"
+      ],
+      "derivation": [
+        "1 traveler, CHF 180.00 groceries at 2.6% => VAT raw = 468 Rappen (CHF 4.68 <= CHF 5.00 Bagatellgrenze SR 641.204 Art. 1 lit. d) => waived."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "0.00",
+        "combinableRedChf": "180.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "vatTriggered": true,
+        "vatRawRappen": "468",
+        "deMinimisWaived": true,
+        "vatDueRappen": "0",
+        "totalDueRappen": "0"
+      }
+    },
+    {
+      "id": "o05-solo-groceries-192-30-exact-5-waived",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S5",
+        "S6"
+      ],
+      "derivation": [
+        "1 traveler, CHF 192.30 at 2.6% => roundHalfUp(19230 * 26 / 1000) = roundHalfUp(499.98) = 500 Rappen (CHF 5.00 <= CHF 5.00) => waived."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "0.00",
+        "combinableRedChf": "192.30",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "vatRawRappen": "500",
+        "deMinimisWaived": true,
+        "vatDueRappen": "0",
+        "totalDueRappen": "0"
+      }
+    },
+    {
+      "id": "o06-solo-groceries-192-50-5-01-charged",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S5",
+        "S6"
+      ],
+      "derivation": [
+        "1 traveler, CHF 192.50 at 2.6% => roundHalfUp(19250 * 26 / 1000) = roundHalfUp(500.50) = 501 Rappen (CHF 5.01 > CHF 5.00) => charged."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "0.00",
+        "combinableRedChf": "192.50",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "vatRawRappen": "501",
+        "deMinimisWaived": false,
+        "vatDueRappen": "501",
+        "totalDueRappen": "501"
+      }
+    },
+    {
+      "id": "o07-solo-groceries-200-charged",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S1",
+        "S5",
+        "S6"
+      ],
+      "derivation": [
+        "1 traveler, CHF 200.00 groceries at 2.6% => 20000 * 26 / 1000 = 520 Rappen (CHF 5.20 > CHF 5.00)."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "0.00",
+        "combinableRedChf": "200.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "vatDueRappen": "520",
+        "totalDueRappen": "520"
+      }
+    },
+    {
+      "id": "o08-bazg-2pers-240-exempt",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S2"
+      ],
+      "derivation": [
+        "BAZG official example: 2 travelers, 2 items @ CHF 120 = CHF 240 <= CHF 300 => VAT exempt."
+      ],
+      "input": {
+        "totalTravelers": "2",
+        "adultTravelers17Plus": "2",
+        "combinableStdChf": "240.00",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "vatTriggered": false,
+        "vatDueRappen": "0",
+        "totalDueRappen": "0"
+      }
+    },
+    {
+      "id": "o09-bazg-2pers-300-exact-exempt",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S2",
+        "S5"
+      ],
+      "derivation": [
+        "2 travelers, CHF 300.00 exact group limit => VAT exempt."
+      ],
+      "input": {
+        "totalTravelers": "2",
+        "adultTravelers17Plus": "2",
+        "combinableStdChf": "300.00",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "vatTriggered": false,
+        "vatDueRappen": "0",
+        "totalDueRappen": "0"
+      }
+    },
+    {
+      "id": "o10-bazg-2pers-360-taxable-210",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S2",
+        "S6"
+      ],
+      "derivation": [
+        "BAZG official base: 2 travelers, 3 items @ CHF 120 = CHF 360 => CHF 150 free, CHF 210 taxable * 8.1% = CHF 17.01."
+      ],
+      "input": {
+        "totalTravelers": "2",
+        "adultTravelers17Plus": "2",
+        "combinableStdChf": "360.00",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "appliedAllowanceRappen": "15000",
+        "taxableGoodsStdRappen": "21000",
+        "vatDueRappen": "1701",
+        "totalDueRappen": "1701"
+      }
+    },
+    {
+      "id": "o11-bazg-2pers-500-groceries-taxable-350",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S2",
+        "S6"
+      ],
+      "derivation": [
+        "BAZG official base: 2 travelers, CHF 500 groceries => CHF 150 free, CHF 350 taxable * 2.6% = CHF 9.10."
+      ],
+      "input": {
+        "totalTravelers": "2",
+        "adultTravelers17Plus": "2",
+        "combinableStdChf": "0.00",
+        "combinableRedChf": "500.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "taxableGoodsRedRappen": "35000",
+        "vatDueRappen": "910",
+        "totalDueRappen": "910"
+      }
+    },
+    {
+      "id": "o12-bazg-2pers-single-200-only",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S2",
+        "S6"
+      ],
+      "derivation": [
+        "BAZG official base: 2 travelers, 1 single item CHF 200 => indivisible, CHF 200 taxable * 8.1% = CHF 16.20."
+      ],
+      "input": {
+        "totalTravelers": "2",
+        "adultTravelers17Plus": "2",
+        "combinableStdChf": "0.00",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "200.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "vatTriggered": true,
+        "taxableGoodsStdRappen": "20000",
+        "vatDueRappen": "1620",
+        "totalDueRappen": "1620"
+      }
+    },
+    {
+      "id": "o13-bazg-3pers-single-400-only",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S2",
+        "S6"
+      ],
+      "derivation": [
+        "BAZG official base: 3 travelers, 1 single item CHF 400 => CHF 400 taxable * 8.1% = CHF 32.40."
+      ],
+      "input": {
+        "totalTravelers": "3",
+        "adultTravelers17Plus": "3",
+        "combinableStdChf": "0.00",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "400.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "taxableGoodsStdRappen": "40000",
+        "vatDueRappen": "3240",
+        "totalDueRappen": "3240"
+      }
+    },
+    {
+      "id": "o14-bazg-3pers-600-taxable-300",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S2",
+        "S6"
+      ],
+      "derivation": [
+        "BAZG official base: 3 travelers, 5 items @ CHF 120 = CHF 600 => CHF 300 free, CHF 300 taxable * 8.1% = CHF 24.30."
+      ],
+      "input": {
+        "totalTravelers": "3",
+        "adultTravelers17Plus": "3",
+        "combinableStdChf": "600.00",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "appliedAllowanceRappen": "30000",
+        "taxableGoodsStdRappen": "30000",
+        "vatDueRappen": "2430",
+        "totalDueRappen": "2430"
+      }
+    },
+    {
+      "id": "o15-bazg-3pers-240-plus-single-200",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S2",
+        "S6"
+      ],
+      "derivation": [
+        "BAZG official base: 3 travelers, CHF 240 combinable + CHF 200 single => CHF 240 covered by 2 travelers' CHF 300 cap; only CHF 200 taxable * 8.1% = CHF 16.20."
+      ],
+      "input": {
+        "totalTravelers": "3",
+        "adultTravelers17Plus": "3",
+        "combinableStdChf": "240.00",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "200.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "appliedAllowanceRappen": "24000",
+        "taxableGoodsStdRappen": "20000",
+        "vatDueRappen": "1620",
+        "totalDueRappen": "1620"
+      }
+    },
+    {
+      "id": "o16-bazg-3pers-600-plus-single-200",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S2",
+        "S6"
+      ],
+      "derivation": [
+        "BAZG official base: 3 travelers, CHF 600 combinable + CHF 200 single => (600-300) + 200 = CHF 500 taxable * 8.1% = CHF 40.50."
+      ],
+      "input": {
+        "totalTravelers": "3",
+        "adultTravelers17Plus": "3",
+        "combinableStdChf": "600.00",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "200.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "appliedAllowanceRappen": "30000",
+        "taxableGoodsStdRappen": "50000",
+        "vatDueRappen": "4050",
+        "totalDueRappen": "4050"
+      }
+    },
+    {
+      "id": "o17-2pers-mixed-200-std-200-red",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S2",
+        "S6"
+      ],
+      "derivation": [
+        "2 travelers, CHF 200 std + CHF 200 red => CHF 150 free applied to 8.1% first: CHF 50 * 8.1% (4.05) + CHF 200 * 2.6% (5.20) = CHF 9.25."
+      ],
+      "input": {
+        "totalTravelers": "2",
+        "adultTravelers17Plus": "2",
+        "combinableStdChf": "200.00",
+        "combinableRedChf": "200.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "taxableGoodsStdRappen": "5000",
+        "taxableGoodsRedRappen": "20000",
+        "vatStdRappen": "405",
+        "vatRedRappen": "520",
+        "vatDueRappen": "925",
+        "totalDueRappen": "925"
+      }
+    },
+    {
+      "id": "o18-quickzoll-ceil-meat-1-001kg",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S3",
+        "S4",
+        "S7"
+      ],
+      "derivation": [
+        "QuickZoll 2026-06-02 Terms p.1: 1 traveler, meat 1.001 kg ceils up to 1.1 kg => excess 0.1 kg * CHF 17/kg = CHF 1.70 (170 Rappen)."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "0.00",
+        "combinableRedChf": "100.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "1.001",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "meatDutyRappen": "170",
+        "vatDueRappen": "0",
+        "totalDueRappen": "170"
+      }
+    },
+    {
+      "id": "o19-quickzoll-ceil-butter-1-010kg",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S3",
+        "S4",
+        "S7"
+      ],
+      "derivation": [
+        "QuickZoll 2026-06-02 Terms p.1: 1 traveler, butter 1.010 kg ceils up to 1.1 kg => excess 0.1 kg * CHF 16/kg = CHF 1.60 (160 Rappen)."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "0.00",
+        "combinableRedChf": "100.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "1.010",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "butterDutyRappen": "160",
+        "vatDueRappen": "0",
+        "totalDueRappen": "160"
+      }
+    },
+    {
+      "id": "o20-quickzoll-ceil-spirits-1-010L",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S3",
+        "S4",
+        "S7"
+      ],
+      "derivation": [
+        "QuickZoll 2026-06-02 Terms p.1: 1 adult, spirits 1.010 L ceils up to 1.1 L => excess 0.1 L * CHF 15/L = CHF 1.50 (150 Rappen)."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "100.00",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "1.010",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "spiritsDutyRappen": "150",
+        "vatDueRappen": "0",
+        "totalDueRappen": "150"
+      }
+    },
+    {
+      "id": "o21-quickzoll-ceil-oil-5-005L-wine-5-050L",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S3",
+        "S4",
+        "S7"
+      ],
+      "derivation": [
+        "QuickZoll 0.1 L ceil: oil 5.005 L -> 5.1 L (0.1 L * CHF 2 = 20 Rappen); wine 5.050 L -> 5.1 L (0.1 L * CHF 2 = 20 Rappen); total 40 Rappen."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "100.00",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "5.005",
+        "wineBeerL": "5.050",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "oilDutyRappen": "20",
+        "wineDutyRappen": "20",
+        "totalCustomsDutyRappen": "40",
+        "totalDueRappen": "40"
+      }
+    },
+    {
+      "id": "o22-meat-10kg-tier-boundary-11-0kg",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S3",
+        "S7"
+      ],
+      "derivation": [
+        "1 traveler, 11.0 kg meat => 1 kg free, exact 10 kg excess @ CHF 17/kg = CHF 170.00."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "0.00",
+        "combinableRedChf": "100.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "11.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "meatDutyRappen": "17000",
+        "vatDueRappen": "0",
+        "totalDueRappen": "17000"
+      }
+    },
+    {
+      "id": "o23-meat-over-10kg-tier-12-0kg",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S3",
+        "S7"
+      ],
+      "derivation": [
+        "1 traveler, 12.0 kg meat => 1 kg free, 10 kg @ CHF 17 (170) + 1 kg @ CHF 23 (23) = CHF 193.00."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "0.00",
+        "combinableRedChf": "100.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "12.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "meatDutyRappen": "19300",
+        "vatDueRappen": "0",
+        "totalDueRappen": "19300"
+      }
+    },
+    {
+      "id": "o24-two-stage-under150-high-duty-no-vat",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S1",
+        "S3",
+        "S6",
+        "S8"
+      ],
+      "derivation": [
+        "1 traveler, CHF 140.00 net goods <= CHF 150.00 => 0 VAT even with CHF 213.50 customs duty (meat 193 + butter 8 + cigs 12.50)."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "30.00",
+        "combinableRedChf": "110.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "12.000",
+        "butterKg": "1.500",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "300",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "totalCustomsDutyRappen": "21350",
+        "vatTriggered": false,
+        "vatDueRappen": "0",
+        "totalDueRappen": "21350"
+      }
+    },
+    {
+      "id": "o25-adult-plus-child-age17-and-duty-in-vat-base",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S2",
+        "S3",
+        "S6",
+        "S8"
+      ],
+      "derivation": [
+        "2 travelers (1 adult 17+): meat 3.5 kg (excess 1.5 kg = 25.50), spirits 2.0 L (child 0 L, excess 1.0 L = 15.00). CHF 150 free -> 120 std + 30 red; VAT bases: 15.00*8.1% (1.22) + 245.50*2.6% (6.38) = 7.60; total = 48.10."
+      ],
+      "input": {
+        "totalTravelers": "2",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "120.00",
+        "combinableRedChf": "250.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "3.500",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "2.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "meatDutyRappen": "2550",
+        "spiritsDutyRappen": "1500",
+        "totalCustomsDutyRappen": "4050",
+        "vatBaseStdRappen": "1500",
+        "vatBaseRedRappen": "24550",
+        "vatStdRappen": "122",
+        "vatRedRappen": "638",
+        "vatDueRappen": "760",
+        "totalDueRappen": "4810"
+      }
+    },
+    {
+      "id": "o26-minor-only-zero-alcohol-tobacco-allowance",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S3",
+        "S7"
+      ],
+      "derivation": [
+        "1 traveler under 17 (adultTravelers17Plus=0): 0 free allowance for wine (2 L * 2 = 4.00) and cigarettes (100 * 0.25 = 25.00); total duty CHF 29.00."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "0",
+        "combinableStdChf": "100.00",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "2.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "100",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "wineDutyRappen": "400",
+        "tobaccoDutyRappen": "2500",
+        "totalCustomsDutyRappen": "2900",
+        "vatDueRappen": "0",
+        "totalDueRappen": "2900"
+      }
+    },
+    {
+      "id": "o27-tobacco-mixed-proportional-disp-vapes",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S3",
+        "S7"
+      ],
+      "derivation": [
+        "1 adult (250u): 20 disp vapes (200u) + 40 cigs (40u) + 60g loose (10u free, 50g excess * 0.10 = CHF 5.00)."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "120.00",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "40",
+        "looseTobaccoG": "60",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "20"
+      },
+      "expected": {
+        "tobaccoDutyRappen": "500",
+        "vatDueRappen": "0",
+        "totalDueRappen": "500"
+      }
+    },
+    {
+      "id": "o28-tobacco-indivisible-disp-vape-remainder",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S3",
+        "S7"
+      ],
+      "derivation": [
+        "1 adult (250u): 26 disposable vapes => 25 free (250u), 1 excess * CHF 2.50 = CHF 2.50."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "100.00",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "26"
+      },
+      "expected": {
+        "tobaccoDutyRappen": "250",
+        "totalDueRappen": "250"
+      }
+    },
+    {
+      "id": "o29-tobacco-eliquid-and-cigs-shared-quota",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S3",
+        "S7"
+      ],
+      "derivation": [
+        "1 adult (250u): 200 cigs (200u) + 100 mL nicotine e-liquid (50 mL free, 50 mL excess * 0.25 = CHF 12.50)."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "100.00",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "200",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "100",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "tobaccoDutyRappen": "1250",
+        "totalDueRappen": "1250"
+      }
+    },
+    {
+      "id": "o30-solo-default-grocery-run",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S1",
+        "S3",
+        "S6"
+      ],
+      "derivation": [
+        "Default soloGroceryRun: 1 adult, 120 std + 80 red + 1.5 kg meat (0.5 kg * 17 = 8.50 duty) => VAT 120*8.1% (9.72) + 88.50*2.6% (2.30) = 12.02; total = 20.52."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "120.00",
+        "combinableRedChf": "80.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "1.500",
+        "butterKg": "0.500",
+        "oilL": "1.000",
+        "wineBeerL": "2.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "totalCustomsDutyRappen": "850",
+        "vatBaseStdRappen": "12000",
+        "vatBaseRedRappen": "8850",
+        "vatStdRappen": "972",
+        "vatRedRappen": "230",
+        "vatDueRappen": "1202",
+        "totalDueRappen": "2052"
+      }
+    },
+    {
+      "id": "o31-family-electronics-preset",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S2",
+        "S3",
+        "S6"
+      ],
+      "derivation": [
+        "3 travelers (2 adults): 180 std + 220 red + 450 single std; all quantities within Freimengen; 300 free -> 180 std + 120 red => taxable 450 std (36.45) + 100 red (2.60) = 39.05."
+      ],
+      "input": {
+        "totalTravelers": "3",
+        "adultTravelers17Plus": "2",
+        "combinableStdChf": "180.00",
+        "combinableRedChf": "220.00",
+        "singleOver150StdChf": "450.00",
+        "singleOver150RedChf": "0.00",
+        "meatKg": "3.000",
+        "butterKg": "1.000",
+        "oilL": "2.000",
+        "wineBeerL": "4.000",
+        "spiritsL": "1.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "totalCustomsDutyRappen": "0",
+        "taxableGoodsStdRappen": "45000",
+        "taxableGoodsRedRappen": "10000",
+        "vatStdRappen": "3645",
+        "vatRedRappen": "260",
+        "vatDueRappen": "3905",
+        "totalDueRappen": "3905"
+      }
+    },
+    {
+      "id": "o32-single-item-reduced-rate-160-deminimis",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-07-01",
+      "ruleVersion": "ch-reiseverkehr-einkaufszoll-2026",
+      "sourceRefs": [
+        "S1",
+        "S5",
+        "S6"
+      ],
+      "derivation": [
+        "1 adult, indivisible 2.6% item CHF 160.00 (e.g., art book) => VAT triggered, raw 160*2.6% = 4.16 <= 5.00 => deMinimisWaived = true, vatDue = 0."
+      ],
+      "input": {
+        "totalTravelers": "1",
+        "adultTravelers17Plus": "1",
+        "combinableStdChf": "0.00",
+        "combinableRedChf": "0.00",
+        "singleOver150StdChf": "0.00",
+        "singleOver150RedChf": "160.00",
+        "meatKg": "0.000",
+        "butterKg": "0.000",
+        "oilL": "0.000",
+        "wineBeerL": "0.000",
+        "spiritsL": "0.000",
+        "cigarettesPcs": "0",
+        "looseTobaccoG": "0",
+        "eLiquidMl": "0",
+        "disposableVapesPcs": "0"
+      },
+      "expected": {
+        "vatTriggered": true,
+        "vatRawRappen": "416",
+        "deMinimisWaived": true,
+        "vatDueRappen": "0",
+        "totalDueRappen": "0"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": "'",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1'250.00",
+        null
+      ],
+      "min": "0",
+      "max": "50000000",
+      "extra": [
+        [
+          "150.00",
+          15000
+        ],
+        [
+          "150.05",
+          15005
+        ],
+        [
+          "500000.00",
+          50000000
+        ],
+        [
+          "-0.01",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "CH-EINKAUFSZOLL-AMOUNT: Strict CHF Rappen parser (2 decimals, ungrouped, unsigned, 0..500,000.00 CHF)"
+    },
+    "fields": {
+      "combinableStdField": {
+        "field": "combinableStdChf",
+        "outputId": "vatDueRappen",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "120.00",
+          1202
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ],
+          [
+            "1'200.00",
+            null
+          ]
+        ],
+        "basis": "Combinable 8.1% goods (0.00..500,000.00 CHF, net of foreign VAT)"
+      },
+      "singleOver150StdField": {
+        "field": "singleOver150StdChf",
+        "outputId": "totalDueRappen",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "200.00",
+          3672
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5.00",
+            null
+          ],
+          [
+            "150.00",
+            null
+          ],
+          [
+            "120.00",
+            null
+          ]
+        ],
+        "basis": "Indivisible single item > CHF 150.00 (must be 0.00 or strictly > 150.00)"
+      },
+      "meatField": {
+        "field": "meatKg",
+        "outputId": "meatDutyRappen",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "1.001",
+          170
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.500",
+            null
+          ],
+          [
+            "500.001",
+            null
+          ]
+        ],
+        "basis": "Meat & preparations gross weight (kg, ceiled to next 0.1 kg per QuickZoll 2026-06-02 Terms)"
+      },
+      "butterField": {
+        "field": "butterKg",
+        "outputId": "butterDutyRappen",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "1.010",
+          160
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.000",
+            null
+          ],
+          [
+            "500.001",
+            null
+          ]
+        ],
+        "basis": "Butter & cream >=15% fat (kg/L, ceiled to next 0.1 kg/L)"
+      },
+      "spiritsField": {
+        "field": "spiritsL",
+        "outputId": "spiritsDutyRappen",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "1.010",
+          150
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.100",
+            null
+          ],
+          [
+            "500.001",
+            null
+          ]
+        ],
+        "basis": "Spirits >18% ABV (L, age 17+ only, ceiled to next 0.1 L)"
+      },
+      "adultsField": {
+        "field": "adultTravelers17Plus",
+        "outputId": "spiritsDutyRappen",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "1",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "2",
+            null
+          ]
+        ],
+        "basis": "Adults aged 17+ cannot exceed totalTravelers"
+      }
+    },
+    "boundaries": {
+      "wertfreigrenze150Boundary": {
+        "field": "combinableStdChf",
+        "outputId": "vatDueRappen",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          "69.99",
+          0
+        ],
+        "at": [
+          "70.00",
+          0
+        ],
+        "after": [
+          "70.05",
+          797
+        ],
+        "basis": "CHF 150.00 Wertfreigrenze cliff with CHF 80.00 groceries + 1.5 kg meat (CHF 8.50 duty): at 70.00 total=150.00 -> 0 VAT; at 70.05 total=150.05 -> 70.05*8.1% (5.67) + (80+8.50)*2.6% (2.30) = 7.97"
+      },
+      "meat1kgCeilBoundary": {
+        "field": "meatKg",
+        "outputId": "meatDutyRappen",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          "0.999",
+          0
+        ],
+        "at": [
+          "1.000",
+          0
+        ],
+        "after": [
+          "1.001",
+          170
+        ],
+        "basis": "Meat 1 kg free allowance + QuickZoll 0.1 kg ceiling rounding (1.001 kg -> 1.1 kg -> CHF 1.70)"
+      },
+      "meat10kgTierBoundary": {
+        "field": "meatKg",
+        "outputId": "meatDutyRappen",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          "10.900",
+          16830
+        ],
+        "at": [
+          "11.000",
+          17000
+        ],
+        "after": [
+          "11.100",
+          17230
+        ],
+        "basis": "Meat excess 10 kg/person tier boundary (CHF 17/kg up to 10 kg excess, CHF 23/kg above 10 kg excess)"
+      }
+    }
+  }
+}

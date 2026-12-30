@@ -1,0 +1,251 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": "'",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": [
+      "1'250.00",
+      null
+    ],
+    "min": "0",
+    "max": "50000000",
+    "extra": [
+      [
+        "150.00",
+        15000
+      ],
+      [
+        "150.05",
+        15005
+      ],
+      [
+        "500000.00",
+        50000000
+      ],
+      [
+        "-0.01",
+        null
+      ],
+      [
+        "12.345",
+        null
+      ]
+    ],
+    "basis": "CH-EINKAUFSZOLL-AMOUNT: Strict CHF Rappen parser (2 decimals, ungrouped, unsigned, 0..500,000.00 CHF)"
+  },
+  "fields": {
+    "combinableStdField": {
+      "field": "combinableStdChf",
+      "outputId": "vatDueRappen",
+      "evaluationDate": "2026-07-01",
+      "valid": [
+        "120.00",
+        1202
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "500000.01",
+          null
+        ],
+        [
+          "1'200.00",
+          null
+        ]
+      ],
+      "basis": "Combinable 8.1% goods (0.00..500,000.00 CHF, net of foreign VAT)"
+    },
+    "singleOver150StdField": {
+      "field": "singleOver150StdChf",
+      "outputId": "totalDueRappen",
+      "evaluationDate": "2026-07-01",
+      "valid": [
+        "200.00",
+        3672
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-5.00",
+          null
+        ],
+        [
+          "150.00",
+          null
+        ],
+        [
+          "120.00",
+          null
+        ]
+      ],
+      "basis": "Indivisible single item > CHF 150.00 (must be 0.00 or strictly > 150.00)"
+    },
+    "meatField": {
+      "field": "meatKg",
+      "outputId": "meatDutyRappen",
+      "evaluationDate": "2026-07-01",
+      "valid": [
+        "1.001",
+        170
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-0.500",
+          null
+        ],
+        [
+          "500.001",
+          null
+        ]
+      ],
+      "basis": "Meat & preparations gross weight (kg, ceiled to next 0.1 kg per QuickZoll 2026-06-02 Terms)"
+    },
+    "butterField": {
+      "field": "butterKg",
+      "outputId": "butterDutyRappen",
+      "evaluationDate": "2026-07-01",
+      "valid": [
+        "1.010",
+        160
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.000",
+          null
+        ],
+        [
+          "500.001",
+          null
+        ]
+      ],
+      "basis": "Butter & cream >=15% fat (kg/L, ceiled to next 0.1 kg/L)"
+    },
+    "spiritsField": {
+      "field": "spiritsL",
+      "outputId": "spiritsDutyRappen",
+      "evaluationDate": "2026-07-01",
+      "valid": [
+        "1.010",
+        150
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-0.100",
+          null
+        ],
+        [
+          "500.001",
+          null
+        ]
+      ],
+      "basis": "Spirits >18% ABV (L, age 17+ only, ceiled to next 0.1 L)"
+    },
+    "adultsField": {
+      "field": "adultTravelers17Plus",
+      "outputId": "spiritsDutyRappen",
+      "evaluationDate": "2026-07-01",
+      "valid": [
+        "1",
+        0
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "2",
+          null
+        ]
+      ],
+      "basis": "Adults aged 17+ cannot exceed totalTravelers"
+    }
+  },
+  "boundaries": {
+    "wertfreigrenze150Boundary": {
+      "field": "combinableStdChf",
+      "outputId": "vatDueRappen",
+      "evaluationDate": "2026-07-01",
+      "before": [
+        "69.99",
+        0
+      ],
+      "at": [
+        "70.00",
+        0
+      ],
+      "after": [
+        "70.05",
+        797
+      ],
+      "basis": "CHF 150.00 Wertfreigrenze cliff with CHF 80.00 groceries + 1.5 kg meat (CHF 8.50 duty): at 70.00 total=150.00 -> 0 VAT; at 70.05 total=150.05 -> 70.05*8.1% (5.67) + (80+8.50)*2.6% (2.30) = 7.97"
+    },
+    "meat1kgCeilBoundary": {
+      "field": "meatKg",
+      "outputId": "meatDutyRappen",
+      "evaluationDate": "2026-07-01",
+      "before": [
+        "0.999",
+        0
+      ],
+      "at": [
+        "1.000",
+        0
+      ],
+      "after": [
+        "1.001",
+        170
+      ],
+      "basis": "Meat 1 kg free allowance + QuickZoll 0.1 kg ceiling rounding (1.001 kg -> 1.1 kg -> CHF 1.70)"
+    },
+    "meat10kgTierBoundary": {
+      "field": "meatKg",
+      "outputId": "meatDutyRappen",
+      "evaluationDate": "2026-07-01",
+      "before": [
+        "10.900",
+        16830
+      ],
+      "at": [
+        "11.000",
+        17000
+      ],
+      "after": [
+        "11.100",
+        17230
+      ],
+      "basis": "Meat excess 10 kg/person tier boundary (CHF 17/kg up to 10 kg excess, CHF 23/kg above 10 kg excess)"
+    }
+  }
+}

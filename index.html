@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="de-CH" data-region="CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Schweiz 2026 Einkaufstourismus Zoll- &amp; MWST-Rechner: CHF 150 Wertfreigrenze, 8.1% / 2.6% MWST, CHF 5 Bagatellgrenze und QuickZoll Freimengen (Fleisch, Butter, Alkohol, Tabak) — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CH Einkaufszoll &amp; MWST-Rechner (CHF 150 · 2026)">
+  <meta property="og:description" content="Präziser BigInt-Rechner für die Schweizer CHF-150-Wertfreigrenze, 8.1%/2.6% Einfuhrsteuer und QuickZoll-Freimengen im Reiseverkehr 2026.">
+  <title>CH Einkaufszoll &amp; MWST-Rechner (2026 · CHF 150)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="CH">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10"/><path d="M7 12h10"/></svg>
+          <strong id="appTitle" data-text="appTitle">CH Einkaufszoll &amp; MWST</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">CH · 2026 · CHF 150</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="Sprache auf Englisch wechseln" data-aria-label="ariaLangToggle" data-text="langToggleLabel">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Rückgängig" data-aria-label="ariaUndo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Wiederholen" data-aria-label="ariaRedo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="App-Link teilen" data-aria-label="ariaShare">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Hilfe, Quellen und Speicher" data-aria-label="ariaHelp" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Hinweis: Das Prüffenster 2026 ist erreicht/überschritten. Bitte aktuelle BAZG-Sätze auf bazg.admin.ch prüfen.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Gespeicherte Daten konnten nicht geladen werden oder sind unvollständig. Standardwerte aktiv.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Speicher zurücksetzen</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unerwarteter Fehler. Eingaben zurücksetzen oder Seite neu laden.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Zurücksetzen</button>
+    </div>
+
+    <div class="mobile-tabs" role="tablist" aria-label="Rechner-Bereiche" data-aria-label="ariaMobileTabs">
+      <button id="tabBtnResult" type="button" role="tab" class="tab-btn is-active" data-tab="result" aria-selected="true" aria-controls="panelResult" tabindex="0" data-text="tabResult">Ergebnis</button>
+      <button id="tabBtnInput" type="button" role="tab" class="tab-btn" data-tab="input" aria-selected="false" aria-controls="panelInput" tabindex="-1" data-text="tabInput">Eingaben</button>
+      <button id="tabBtnDetail" type="button" role="tab" class="tab-btn" data-tab="detail" aria-selected="false" aria-controls="panelDetail" tabindex="-1" data-text="tabDetail">Details</button>
+    </div>
+
+    <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section id="panelResult" class="card hero-card" role="tabpanel" aria-labelledby="tabBtnResult" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Total Zoll &amp; Schweizer MWST (2026)</span>
+          <span id="statusPill" class="status-pill" data-status="warn">MWST- und/oder Zollpflichtig</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">CHF&nbsp;20.52</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">Zoll CHF 8.50 + MWST CHF 12.02 · Warenwert CHF 200.00</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barGoodsLabel">Warenwert netto</span>
+            <div class="bar-track"><span id="barGoodsFill" class="bar-fill"></span></div>
+            <strong id="barGoodsVal" class="bar-val num" dir="ltr">CHF&nbsp;200.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barAllowanceLabel">Wertfreigrenze</span>
+            <div class="bar-track"><span id="barAllowanceFill" class="bar-fill is-winner"></span></div>
+            <strong id="barAllowanceVal" class="bar-val num accent-text" dir="ltr">CHF&nbsp;0.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barDutyLabel">Zollabgaben</span>
+            <div class="bar-track"><span id="barDutyFill" class="bar-fill is-warn"></span></div>
+            <strong id="barDutyVal" class="bar-val num" dir="ltr">CHF&nbsp;8.50</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barVatLabel">Schweizer MWST</span>
+            <div class="bar-track"><span id="barVatFill" class="bar-fill is-net"></span></div>
+            <strong id="barVatVal" class="bar-val num" dir="ltr">CHF&nbsp;12.02</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiVatLabel">Schweizer MWST (8.1% / 2.6%)</span>
+            <strong id="vatOut" class="num" dir="ltr">CHF&nbsp;12.02</strong>
+            <small id="vatSub" class="cell-sub num" dir="ltr">8.1%: CHF 9.72 · 2.6%: CHF 2.30</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDutyLabel">Zoll auf Mehrmengen</span>
+            <strong id="dutyOut" class="num" dir="ltr">CHF&nbsp;8.50</strong>
+            <small id="dutySub" class="cell-sub num" dir="ltr">Lebensmittel CHF 8.50 · Alk./Tab. CHF 0.00</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTaxableLabel">MWST-pflichtiger Warenwert</span>
+            <strong id="taxableOut" class="num" dir="ltr">CHF&nbsp;200.00</strong>
+            <small id="taxableSub" class="cell-sub num" dir="ltr">8.1%: CHF 120.00 · 2.6%: CHF 80.00</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiAllowanceLabel">Angerechnete Wertfreigrenze</span>
+            <strong id="allowanceOut" class="num accent-text" dir="ltr">CHF&nbsp;0.00</strong>
+            <small id="allowanceSub" class="cell-sub num" dir="ltr">Gruppenlimite: CHF 150.00</small>
+          </div>
+        </div>
+
+        <div id="panelDetail" class="compare-box" role="tabpanel" aria-labelledby="tabBtnDetail" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Aufschlüsselung Zoll &amp; Einfuhrsteuer (2026)</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Aktive Regel</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowGoodsTotalLabel">Netto-Warenwert gesamt (ohne ausl. MWST)</td>
+                <td id="rowGoodsTotalOut" class="num" dir="ltr">CHF&nbsp;200.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowAllowanceLabel">Gewährte Wertfreigrenze (CHF 150 / Pers.)</td>
+                <td id="rowAllowanceOut" class="num" dir="ltr">CHF&nbsp;0.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowDutyFoodLabel">Zoll Lebensmittel (Fleisch, Butter, Öle)</td>
+                <td id="rowDutyFoodOut" class="num" dir="ltr">CHF&nbsp;8.50</td>
+              </tr>
+              <tr>
+                <td data-text="rowDutyAlcTobLabel">Zoll Alkohol &amp; Tabak (ab 17 J.)</td>
+                <td id="rowDutyAlcTobOut" class="num" dir="ltr">CHF&nbsp;0.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowVatBaseStdLabel">MWST-Basis Normalsatz 8.1% (inkl. Zoll)</td>
+                <td id="rowVatBaseStdOut" class="num" dir="ltr">CHF&nbsp;120.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowVatBaseRedLabel">MWST-Basis Reduzierter Satz 2.6% (inkl. Zoll)</td>
+                <td id="rowVatBaseRedOut" class="num" dir="ltr">CHF&nbsp;88.50</td>
+              </tr>
+              <tr>
+                <td data-text="rowVatRawLabel">Berechnete MWST vor CHF-5-Prüfung</td>
+                <td id="rowVatRawOut" class="num" dir="ltr">CHF&nbsp;12.02</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Zusammenfassung kopieren</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">CSV exportieren</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">A4 drucken</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Teilen</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Szenario einschliessen</button>
+        </div>
+      </section>
+
+      <section id="panelInput" class="card input-card" role="tabpanel" aria-labelledby="tabBtnInput" data-panel="input">
+        <div class="card-head">
+          <strong data-text="inputsTitle">Reisende, Warenwert &amp; Freimengen</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Zurücksetzen</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Beispiel-Szenarien" data-aria-label="ariaPresets">
+          <button id="presetSoloBtn" type="button" class="chip-btn is-active" data-text="presetSolo">Einkauf (1 Pers.)</button>
+          <button id="presetCoupleBtn" type="button" class="chip-btn" data-text="presetCouple">Paar (2 Pers.)</button>
+          <button id="presetFamilyBtn" type="button" class="chip-btn" data-text="presetFamily">Familie + Gerät &gt;150</button>
+          <button id="presetDutyFreeBtn" type="button" class="chip-btn" data-text="presetDutyFree">Zollfrei (≤ CHF 150)</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="travelersLabel">Anzahl Personen gesamt (inkl. Kinder)</span>
+            <input id="totalTravelersIn" type="text" inputmode="numeric" autocomplete="off" value="1">
+          </label>
+          <label class="field">
+            <span data-text="adults17Label">Davon Personen ab 17 Jahren (Alkohol/Tabak)</span>
+            <input id="adultTravelers17PlusIn" type="text" inputmode="numeric" autocomplete="off" value="1">
+          </label>
+          <label class="field">
+            <span data-text="combStdLabel">Waren 8.1% (je Artikel ≤ CHF 150, netto)</span>
+            <input id="combinableStdIn" type="text" inputmode="decimal" autocomplete="off" value="120.00">
+          </label>
+          <label class="field">
+            <span data-text="combRedLabel">Waren 2.6% (Lebensmittel/Bücher ≤ 150, netto)</span>
+            <input id="combinableRedIn" type="text" inputmode="decimal" autocomplete="off" value="80.00">
+          </label>
+        </div>
+
+        <details class="sub-section">
+          <summary data-text="singleSectionTitle">Einzelgegenstände über CHF 150 (nicht aufteilbar)</summary>
+          <div class="form-grid">
+            <label class="field">
+              <span data-text="singleStdLabel">Einzelgegenstände &gt; CHF 150 (8.1%, netto)</span>
+              <input id="singleOver150StdIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+            <label class="field">
+              <span data-text="singleRedLabel">Einzelgegenstände &gt; CHF 150 (2.6%, netto)</span>
+              <input id="singleOver150RedIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+          </div>
+        </details>
+
+        <details class="sub-section" open>
+          <summary data-text="foodSectionTitle">Sensible Lebensmittel (QuickZoll-Aufrundung 0.1 kg/L)</summary>
+          <div class="form-grid">
+            <label class="field span-2">
+              <span data-text="meatLabel">Fleisch &amp; Zubereitungen (&gt;20% Fleisch = Gesamtgewicht, kg)</span>
+              <input id="meatKgIn" type="text" inputmode="decimal" autocomplete="off" value="1.500">
+            </label>
+            <label class="field">
+              <span data-text="butterLabel">Butter &amp; Rahm ≥15% Fett (kg / L)</span>
+              <input id="butterKgIn" type="text" inputmode="decimal" autocomplete="off" value="0.500">
+            </label>
+            <label class="field">
+              <span data-text="oilLabel">Speiseöle, Fette, Margarine (kg / L)</span>
+              <input id="oilLIn" type="text" inputmode="decimal" autocomplete="off" value="1.000">
+            </label>
+          </div>
+        </details>
+
+        <details class="sub-section">
+          <summary data-text="alcTobSectionTitle">Alkohol &amp; Tabak (Freimengen nur ab 17 Jahren)</summary>
+          <div class="form-grid">
+            <label class="field">
+              <span data-text="wineLabel">Alkohol ≤18% Vol. (Wein, Bier, L)</span>
+              <input id="wineBeerLIn" type="text" inputmode="decimal" autocomplete="off" value="2.000">
+            </label>
+            <label class="field">
+              <span data-text="spiritsLabel">Alkohol &gt;18% Vol. (Spirituosen, L)</span>
+              <input id="spiritsLIn" type="text" inputmode="decimal" autocomplete="off" value="0.000">
+            </label>
+            <label class="field">
+              <span data-text="cigsLabel">Zigaretten / Zigarren / Erhitzer / Pods (Stk.)</span>
+              <input id="cigarettesPcsIn" type="text" inputmode="numeric" autocomplete="off" value="0">
+            </label>
+            <label class="field">
+              <span data-text="looseTobLabel">Anderer Tabak / Drehtabak (g)</span>
+              <input id="looseTobaccoGIn" type="text" inputmode="numeric" autocomplete="off" value="0">
+            </label>
+            <label class="field">
+              <span data-text="eLiquidLabel">Nikotinhaltiges E-Liquid (mL)</span>
+              <input id="eLiquidMlIn" type="text" inputmode="numeric" autocomplete="off" value="0">
+            </label>
+            <label class="field">
+              <span data-text="dispVapesLabel">Einweg-E-Zigaretten (Stk.)</span>
+              <input id="disposableVapesPcsIn" type="text" inputmode="numeric" autocomplete="off" value="0">
+            </label>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpDialogTitle">
+    <div class="dialog-head">
+      <strong id="helpDialogTitle" data-text="helpTitle">Hilfe, Rechtsgrundlagen &amp; Lokaler Speicher</strong>
+      <button id="closeHelpBtn" type="button" class="btn-secondary" data-text="closeBtn">Schliessen</button>
+    </div>
+    <div class="dialog-body">
+      <div class="storage-controls">
+        <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalLabel">Eingaben in diesem Browser speichern</button>
+        <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Gespeicherte Daten löschen</button>
+      </div>
+      <h3 data-text="sourcesTitle">Offizielle 2026 Rechtsgrundlagen (BAZG / Fedlex)</h3>
+      <p data-text="sourcesBody"></p>
+      <!-- web:install -->
+      <h3 data-text="updates">Updates &amp; Offline-Kopie</h3>
+      <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Nach Update suchen</button>
+      <p data-text="browserUpdates">Diese Web-App speichert Updates automatisch für die Offline-Nutzung.</p>
+      <p id="updateStatus" class="muted" role="status"></p>
+      <a id="offline" class="btn-secondary" href="./offline.html" download="ch-einkaufszoll-offline.html" data-text="offlineLink">Offline-HTML herunterladen</a>
+      <p data-text="downloadHelp">Einzeldatei für Offline-Nutzung mit SHA-256 CSP (kein Internet erforderlich).</p>
+      <div id="versions" hidden>
+        <p id="versionNotice"></p>
+        <p id="activeVersion"></p>
+        <ul id="pastVersions"></ul>
+        <a id="allVersions" href="./history/">Alle Versionen</a>
+      </div>
+      <!-- /web:install -->
+      <p class="license-row">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ch-einkaufszoll" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">Rückgängig</button>
+  </div>
+</body>
+</html>
