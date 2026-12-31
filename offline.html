@@ -10,7 +10,7 @@
   <meta property="og:title" content="CH Einkaufszoll &amp; MWST-Rechner (CHF 150 · 2026)">
   <meta property="og:description" content="Präziser BigInt-Rechner für die Schweizer CHF-150-Wertfreigrenze, 8.1%/2.6% Einfuhrsteuer und QuickZoll-Freimengen im Reiseverkehr 2026.">
   <title>CH Einkaufszoll &amp; MWST-Rechner (2026 · CHF 150)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yh7KFCRuR/r3s2iHEBYLh+rMrixnOxNyskItk1yRPDE=' 'sha256-59+LVD9+FppwPpVkDrdht8s2GgLKiRFvZLMBNS3mZyU=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-2uqY3f6Guiedusofza5gDyy7Le74/YKFR0cqbJP/FdI=' 'sha256-x+aVaLFXTg7I7piT8369FJWLopnMeU8XcD22UXlSWxI=' 'sha256-mDLiLaLBMLlA4Gs1A5JfXP3V32CKfTy36z5C6Mc0Z94='; style-src 'sha256-+IC0F7aAPk7zKuD9RWIAhq1TmwvzDgcZdTtnutB51e4='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-+25/c/+qmg87J2r1j6Z2poNX644injptT//Uh+6YAvc=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-2uqY3f6Guiedusofza5gDyy7Le74/YKFR0cqbJP/FdI=' 'sha256-x+aVaLFXTg7I7piT8369FJWLopnMeU8XcD22UXlSWxI=' 'sha256-mDLiLaLBMLlA4Gs1A5JfXP3V32CKfTy36z5C6Mc0Z94='; style-src 'sha256-+IC0F7aAPk7zKuD9RWIAhq1TmwvzDgcZdTtnutB51e4='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -857,6 +857,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
       <h3 data-text="sourcesTitle">Offizielle 2026 Rechtsgrundlagen (BAZG / Fedlex)</h3>
       <p data-text="sourcesBody"></p>
     <p data-text="fixedVersion"></p>
+      <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <p class="license-row">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
         <span>·</span>
@@ -892,7 +893,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">Rückgängig</button>
   </div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1005,7 +1006,8 @@ const messages = {
     toastSaveFailed: 'Speichern fehlgeschlagen (Speicher voll oder blockiert)',
     toastQuotaFail: 'Lokaler Speicher nicht verfügbar',
     toastClearFailed: 'Löschen fehlgeschlagen — bitte erneut versuchen',
-    undoBtn: 'Rückgängig'
+    undoBtn: 'Rückgängig',
+    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst."
   },
   en: {
     appTitle: 'Swiss Shopping Duty & VAT',
@@ -1114,7 +1116,8 @@ const messages = {
     toastSaveFailed: 'Save failed (storage full or blocked)',
     toastQuotaFail: 'Local storage unavailable',
     toastClearFailed: 'Clear failed — please retry',
-    undoBtn: 'Undo'
+    undoBtn: 'Undo',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 

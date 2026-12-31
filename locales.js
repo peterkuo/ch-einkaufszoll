@@ -108,7 +108,8 @@ const messages = {
     toastSaveFailed: 'Speichern fehlgeschlagen (Speicher voll oder blockiert)',
     toastQuotaFail: 'Lokaler Speicher nicht verfügbar',
     toastClearFailed: 'Löschen fehlgeschlagen — bitte erneut versuchen',
-    undoBtn: 'Rückgängig'
+    undoBtn: 'Rückgängig',
+    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst."
   },
   en: {
     appTitle: 'Swiss Shopping Duty & VAT',
@@ -217,7 +218,8 @@ const messages = {
     toastSaveFailed: 'Save failed (storage full or blocked)',
     toastQuotaFail: 'Local storage unavailable',
     toastClearFailed: 'Clear failed — please retry',
-    undoBtn: 'Undo'
+    undoBtn: 'Undo',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 
