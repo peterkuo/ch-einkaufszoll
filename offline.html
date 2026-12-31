@@ -10,7 +10,7 @@
   <meta property="og:title" content="CH Einkaufszoll &amp; MWST-Rechner (CHF 150 · 2026)">
   <meta property="og:description" content="Präziser BigInt-Rechner für die Schweizer CHF-150-Wertfreigrenze, 8.1%/2.6% Einfuhrsteuer und QuickZoll-Freimengen im Reiseverkehr 2026.">
   <title>CH Einkaufszoll &amp; MWST-Rechner (2026 · CHF 150)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-+25/c/+qmg87J2r1j6Z2poNX644injptT//Uh+6YAvc=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-2uqY3f6Guiedusofza5gDyy7Le74/YKFR0cqbJP/FdI=' 'sha256-x+aVaLFXTg7I7piT8369FJWLopnMeU8XcD22UXlSWxI=' 'sha256-mDLiLaLBMLlA4Gs1A5JfXP3V32CKfTy36z5C6Mc0Z94='; style-src 'sha256-oK07zstkMOGHUwwFAmfqmXtuLDCOlAEw2IVM2OboWuc='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2nZo/F03oOyroxZzVbhkbNLxnE6PJE+xiRUr5cMzcX4=' 'sha256-Mw+ZVn3/1WiPTf19frMi2dFd/NBhvfwW28pIdL44jkU=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-2uqY3f6Guiedusofza5gDyy7Le74/YKFR0cqbJP/FdI=' 'sha256-x+aVaLFXTg7I7piT8369FJWLopnMeU8XcD22UXlSWxI=' 'sha256-oe1eimFzeTN+GrP54z66ndZhlvsNbRy3WmRhZw7SP1E='; style-src 'sha256-oK07zstkMOGHUwwFAmfqmXtuLDCOlAEw2IVM2OboWuc='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -878,6 +878,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
       <h3 data-text="sourcesTitle">Offizielle 2026 Rechtsgrundlagen (BAZG / Fedlex)</h3>
       <p data-text="sourcesBody"></p>
     <p data-text="fixedVersion"></p>
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <p class="license-row">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
@@ -914,7 +915,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">Rückgängig</button>
   </div>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -1028,7 +1029,8 @@ const messages = {
     toastQuotaFail: 'Lokaler Speicher nicht verfügbar',
     toastClearFailed: 'Löschen fehlgeschlagen — bitte erneut versuchen',
     undoBtn: 'Rückgängig',
-    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst."
+    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    shareApp: "Diese App teilen"
   },
   en: {
     appTitle: 'Swiss Shopping Duty & VAT',
@@ -1138,7 +1140,8 @@ const messages = {
     toastQuotaFail: 'Local storage unavailable',
     toastClearFailed: 'Clear failed — please retry',
     undoBtn: 'Undo',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   }
 };
 
@@ -10332,6 +10335,20 @@ if (typeof document !== 'undefined') {
 if (isNodeCjs) {
   module.exports = calcMod;
 }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
